@@ -1,6 +1,6 @@
 // Cache hors ligne : l'app reste utilisable à la salle sans réseau.
-const VERSION = 'ring-timer-v1';
-const CORE = ['./', 'index.html', 'css/app.css', 'js/sound.js', 'js/data.js', 'js/app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+const VERSION = 'ring-timer-v2';
+const CORE = ['./', 'index.html', 'css/app.css', 'js/sound.js', 'js/data.js', 'js/app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'sounds/bell.mp3', 'sounds/beep.mp3', 'sounds/go.mp3', 'sounds/wood.mp3', 'sounds/tick.mp3', 'voice/index.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

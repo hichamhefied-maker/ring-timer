@@ -134,7 +134,7 @@ function onSegStart(seg, quiet) {
   const { c, u } = run;
   if (seg.type === 'work' || seg.type === 'up') {
     Sound.start(c.sound); vib(400);
-    if (seg.of > 1 && !(u.id === 'fit' && c.format === 'emom')) sayIf((u.id === 'grap' ? (c.format === 'lutte' ? 'Période ' : 'Combat ') : 'Round ') + seg.round);
+    if (seg.of > 1 && !(u.id === 'fit' && c.format === 'emom')) sayIf(u.id !== 'grap' && seg.round === seg.of ? 'Dernier round' : (u.id === 'grap' ? (c.format === 'lutte' ? 'Période ' : 'Combat ') : 'Round ') + seg.round);
     else if (seg.round === 1 && seg.of === 1) sayIf('C’est parti');
   } else if (seg.type === 'rest') {
     Sound.end(c.sound); vib([200, 100, 200]);
@@ -205,7 +205,7 @@ function events(seg, el) {
   const next = run.segs[run.idx + 1];
   if (seg.type === 'work' && c.warn > 0 && seg.dur > c.warn + 5 && rem <= c.warn && !run.fired.warn) {
     run.fired.warn = 1; Sound.warn(); vib(120);
-    if (c.warn >= 30) sayIf('Trente secondes');
+    sayIf(c.warn >= 30 ? 'Trente secondes' : 'Dix secondes');
   }
   const cdBefore = seg.type === 'prep' || seg.type === 'rest' || (seg.type === 'work' && next && next.type === 'work');
   if (cdBefore && rem <= 3 && rem > 0) {
@@ -425,6 +425,7 @@ function renderHub() {
         (last ? '<span>Dernière séance : ' + esc(last.name) + (last.label ? ', ' + esc(last.label) : '') + '</span><a class="pill" href="#u-' + last.id + '">Reprendre</a>' : '<span>Aucune séance pour l’instant</span>') +
         '<a class="pill ghost" href="#history">Historique</a>' +
       '</div>' +
+      '<p class="credits">Voix de synthèse générée avec Piper (voix SIWIS, CC-BY 4.0, Université d’Édimbourg). Sons : Sonic Pi / Adafruit et wyzowl sfx-kit (CC0).</p>' +
     '</main>';
 }
 
@@ -603,6 +604,7 @@ function route() {
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
+Sound.load();
 
 let installEvt = null;
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; if (!location.hash || location.hash === '#hub') renderHub(); });

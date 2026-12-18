@@ -86,6 +86,7 @@ p{margin:6px 0 0;line-height:1.45}
 .free-ic{width:44px;height:44px;border-radius:22px;background:#FFB020;color:#18181B;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .hub-foot{margin-top:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #292524;padding-top:14px;font-size:13px;color:var(--muted)}
 .hub-foot span{flex:1;min-width:150px}
+.credits{margin:10px 0 0;font-size:10.5px;line-height:1.4;color:var(--muted);opacity:.7}
 .install{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .install-btn{min-height:44px;border-radius:22px;border:none;background:#F5F5F4;color:#0C0C0D;font-weight:700}
 .hist{display:flex;flex-direction:column;gap:8px}
